@@ -1,13 +1,12 @@
 package br.com.pedrocpneto.isobarfm;
 
+import br.com.pedrocpneto.isobarfm.dto.BandAlbumDTO;
 import br.com.pedrocpneto.isobarfm.dto.BandDTO;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/bands")
@@ -19,5 +18,10 @@ public class BandsController {
     public List<BandDTO> listAllBands(@RequestParam(required = false, defaultValue = "") String name,
                                       @RequestParam(required = false, defaultValue = "BY_POPULARITY") BandsService.BandSort sort) {
         return bandsService.listAllBands(name , sort);
+    }
+
+    @GetMapping("/{id}")
+    public BandAlbumDTO findById(@PathVariable("id") UUID id) {
+        return bandsService.findById(id);
     }
 }

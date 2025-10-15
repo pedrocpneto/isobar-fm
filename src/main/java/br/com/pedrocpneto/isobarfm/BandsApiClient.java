@@ -32,14 +32,6 @@ public class BandsApiClient {
                 .body(BandDTO.class);
     }
 
-    public List<AlbumDTO> listAllAlbums() {
-        return client
-                .get()
-                .uri("/albums")
-                .retrieve()
-                .body(new ParameterizedTypeReference<>() {});
-    }
-
     public AlbumDTO findAlbumById(UUID id) {
         return client
                 .get()
@@ -47,6 +39,5 @@ public class BandsApiClient {
                 .retrieve()
                 .body(AlbumDTO.class);
     }
-
 
 }
