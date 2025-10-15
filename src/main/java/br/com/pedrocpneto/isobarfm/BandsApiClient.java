@@ -2,6 +2,7 @@ package br.com.pedrocpneto.isobarfm;
 
 import br.com.pedrocpneto.isobarfm.dto.AlbumDTO;
 import br.com.pedrocpneto.isobarfm.dto.BandDTO;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -16,6 +17,7 @@ public class BandsApiClient {
             .baseUrl("https://bands-api.vercel.app/api")
             .build();
 
+    @Cacheable("bands")
     public List<BandDTO> listAllBands() {
         return client
                 .get()
@@ -24,6 +26,7 @@ public class BandsApiClient {
                 .body(new ParameterizedTypeReference<>() {});
     }
 
+    @Cacheable("bandById")
     public BandDTO findBandById(UUID id) {
         return client
                 .get()
@@ -32,6 +35,7 @@ public class BandsApiClient {
                 .body(BandDTO.class);
     }
 
+    @Cacheable("albumById")
     public AlbumDTO findAlbumById(UUID id) {
         return client
                 .get()
