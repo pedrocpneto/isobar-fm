@@ -1,4 +1,4 @@
-package br.com.pedrocpneto.isobarfm;
+package br.com.pedrocpneto.isobarfm.dto;
 
 import java.util.List;
 import java.util.UUID;
